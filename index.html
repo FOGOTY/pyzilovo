@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>pyzo.shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background-color: #ccd3da;
+    font-family: Verdana, Tahoma, Geneva, sans-serif;
+    font-size: 12px;
+    color: #222;
+  }
+
+  #topline {
+    font-size: 11px;
+    color: #556;
+    padding: 6px 10px;
+    background: #e4e9ee;
+    border-bottom: 1px solid #9aa7b5;
+  }
+  #topline .brand { color: #556; }
+  #topline a { color: #14488c; text-decoration: none; }
+  #topline a:hover { text-decoration: underline; }
+
+  #wrap {
+    max-width: 980px;
+    margin: 12px auto;
+    background: #ffffff;
+    border: 1px solid #9aa7b5;
+    padding: 12px;
+  }
+
+  h1.pagetitle {
+    background: #dbe4ef;
+    border: 1px solid #a9b7c7;
+    padding: 5px 8px;
+    font-size: 13px;
+    color: #1c3a63;
+    margin: 0 0 12px 0;
+    font-weight: normal;
+  }
+
+  .searchbox {
+    margin-bottom: 12px;
+    padding: 6px 8px;
+    background: #eef1f4;
+    border: 1px solid #a9b7c7;
+  }
+  .searchbox input[type=text] {
+    border: 1px solid #9aa7b5;
+    padding: 3px 5px;
+    font-family: Verdana, Tahoma, sans-serif;
+    font-size: 12px;
+    width: 260px;
+  }
+  .searchbox #searchStatus {
+    margin-left: 8px;
+    font-size: 10px;
+    color: #888;
+    font-style: italic;
+  }
+
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    border: 1px solid #a9b7c7;
+    background: #f6f8fa;
+    padding: 10px;
+    text-align: center;
+  }
+  .card:hover { background: #fff8e0; }
+
+  .photo-wrap {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 8px auto;
+    position: relative;
+    border: 1px solid #9aa7b5;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .card img.photo {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    background: #e2e6ea;
+    display: block;
+  }
+
+  .card .name {
+    font-weight: bold;
+    color: #14488c;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .card .prof {
+    color: #555;
+    font-style: italic;
+    font-size: 11px;
+    margin-bottom: 6px;
+    min-height: 14px;
+  }
+  .card .price {
+    font-weight: bold;
+    color: #2a7d2a;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid #8f8f8f;
+    background: linear-gradient(to bottom, #fefefe 0%, #d6d6d6 100%);
+    color: #14488c;
+  }
+  .btn:hover { background: #ffe9a8; border-color: #b38f00; }
+
+  .btn-order {
+    background: linear-gradient(to bottom, #7fbf7f 0%, #4c9e4c 100%);
+    border: 1px solid #2f6e2f;
+    color: #ffffff;
+    width: 100%;
+  }
+  .btn-order:hover { background: #63b563; }
+
+  .btn-del {
+    background: linear-gradient(to bottom, #e69696 0%, #c85a5a 100%);
+    border: 1px solid #8a2f2f;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 8px;
+    margin-top: 5px;
+  }
+
+  .aboutme {
+    text-align: center;
+    font-size: 11px;
+    color: #667;
+    max-width: 480px;
+    margin: 18px auto 4px auto;
+    line-height: 1.5;
+  }
+
+  #footer {
+    text-align: center;
+    color: #556;
+    font-size: 10px;
+    padding: 10px;
+    border-top: 1px solid #9aa7b5;
+    margin-top: 10px;
+  }
+
+  .empty-msg {
+    padding: 14px;
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    grid-column: 1 / -1;
+  }
+
+  a.visited-like { color: #551a8b; }
+  .hint { font-size: 10px; color: #888; }
+</style>
+</head>
+<body>
+
+<div id="topline">
+  pyzo.shop &nbsp;-&nbsp; каталог туш &nbsp;-&nbsp; заказ и оплата тут: <a href="http://t.me/ragetorm">t.me/ragetorm</a>
+  <marquee behavior="scroll" scrollamount="3" style="float:right; width:220px; color:#b30000;">сайт в разработке, извините за возможные баги</marquee>
+</div>
+
+<div id="wrap">
+
+  <h1 class="pagetitle">Каталог туш</h1>
+
+  <div class="searchbox">
+    <input type="text" id="searchInput" placeholder="поиск по имени или профессии...">
+    <span id="searchStatus"></span>
+  </div>
+
+  <div class="cards" id="cardsBox">
+
+  </div>
+
+  <p class="aboutme">
+    pyzo.shop — небольшая подборка туш, с которыми можно связаться напрямую.
+    Списываемся, договариваемся, работаем. Вопросы и заказ — в телеграм.
+  </p>
+
+</div>
+
+<div id="footer">
+  pyzo.shop, 2026. по всем вопросам - <a class="visited-like" href="http://t.me/ragetorm">t.me/ragetorm</a><br>
+  сайт делался на коленке, если что-то не работает - пишите в телеграм
+</div>
+
+<script>
+  const ORDER_LINK = 'http://t.me/ragetorm';
+  const PLACEHOLDER_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" fill="%23e2e6ea"/><text x="80" y="84" font-size="12" text-anchor="middle" fill="%23888" font-family="Verdana">фото</text></svg>'
+  );
+
+
+  function defaultSpecialists() {
+    return [
+      { name: 'Александр Слоним', prof: 'Дворник / Подметает', price: 0.10, photo: 'img/monim.png' },
+      { name: 'Егор Степовой', prof: 'Инженер / Любит свистет на алыче', price: 5, photo: 'img/step.png' },
+      { name: '-', prof: 'Проститутка / Дешевый прайс только у меня', price: 2, photo: 'img/marihyana.png' },
+      { name: 'Максим -', prof: 'IT-Специалист / Работаю по дизайну', price: 8, photo: 'img/sir.png' },
+      { name: 'Егор Игнатовец', prof: 'Ебыч / работаю по прайсу указанному на сайте', price: 0, photo: 'img/ignat.png' },
+    ];
+  }
+
+  function escapeHtml(str) {
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  function renderSpecialists(list) {
+    const box = document.getElementById('cardsBox');
+    box.innerHTML = '';
+
+    if (list.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-msg';
+      empty.textContent = 'По вашему запросу ничего не найдено.';
+      box.appendChild(empty);
+      return;
+    }
+
+    list.forEach(function(spec) {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const photoWrap = document.createElement('div');
+      photoWrap.className = 'photo-wrap';
+
+      const img = document.createElement('img');
+      img.className = 'photo';
+      const realSrc = spec.photo && spec.photo.length > 0 ? spec.photo : PLACEHOLDER_IMG;
+
+      photoWrap.appendChild(img);
+
+      img.onload = function () {
+        startPhotoLoadingEffect(img);
+      };
+      img.src = realSrc;
+
+      const name = document.createElement('div');
+      name.className = 'name';
+      name.textContent = spec.name;
+
+      const prof = document.createElement('div');
+      prof.className = 'prof';
+      prof.textContent = spec.prof;
+
+      const price = document.createElement('div');
+      price.className = 'price';
+      price.textContent = '$' + spec.price + ' / час';
+
+      const orderBtn = document.createElement('a');
+      orderBtn.className = 'btn btn-order';
+      orderBtn.href = ORDER_LINK;
+      orderBtn.target = '_blank';
+      orderBtn.textContent = 'Заказать »';
+
+      card.appendChild(photoWrap);
+      card.appendChild(name);
+      card.appendChild(prof);
+      card.appendChild(price);
+      card.appendChild(orderBtn);
+
+      box.appendChild(card);
+    });
+  }
+
+  function startPhotoLoadingEffect(img) {
+    const totalDuration = 2000 + Math.random() * 7000; 
+    const startTime = Date.now();
+
+    img.style.clipPath = 'inset(0 0 100% 0)';
+    img.style.webkitClipPath = 'inset(0 0 100% 0)';
+
+    let revealed = 0;
+
+    function tick() {
+      const elapsed = Date.now() - startTime;
+      const targetProgress = Math.min(elapsed / totalDuration, 1) * 100;
+
+
+      let step = (targetProgress - revealed) * (0.2 + Math.random() * 0.7);
+      if (Math.random() < 0.15) step *= 0.1; 
+      revealed = Math.min(100, revealed + Math.max(step, 0));
+
+      const bottomClip = 100 - revealed;
+      img.style.clipPath = 'inset(0 0 ' + bottomClip + '% 0)';
+      img.style.webkitClipPath = 'inset(0 0 ' + bottomClip + '% 0)';
+
+      if (revealed < 99.5 || elapsed < totalDuration) {
+        const nextDelay = 40 + Math.random() * 260; 
+        setTimeout(tick, nextDelay);
+      } else {
+        img.style.clipPath = 'inset(0 0 0% 0)';
+        img.style.webkitClipPath = 'inset(0 0 0% 0)';
+      }
+    }
+
+    tick();
+  }
+
+  const ALL_SPECIALISTS = defaultSpecialists();
+  let searchToken = 0; 
+
+  function applySearch(query) {
+    const myToken = ++searchToken;
+    const status = document.getElementById('searchStatus');
+    const q = query.trim().toLowerCase();
+
+    if (q.length === 0) {
+      status.textContent = '';
+      renderSpecialists(ALL_SPECIALISTS);
+      return;
+    }
+
+    status.textContent = 'поиск...';
+
+    const delay = 3000 + Math.random() * 5000;
+    setTimeout(function () {
+      if (myToken !== searchToken) return;
+
+      const filtered = ALL_SPECIALISTS.filter(function (spec) {
+        return spec.name.toLowerCase().includes(q) || spec.prof.toLowerCase().includes(q);
+      });
+
+      status.textContent = '';
+      renderSpecialists(filtered);
+    }, delay);
+  }
+
+  document.getElementById('searchInput').addEventListener('input', function (e) {
+    applySearch(e.target.value);
+  });
+
+  renderSpecialists(ALL_SPECIALISTS);
+</script>
+
+</body>
+</html>
